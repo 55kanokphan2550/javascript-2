@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>คำนวณค่าบริการจองบัตร</title>
+</head>
+<body>
+
+ 
+  <h2>ระบบคำนวณค่าบริการจองบัตร</h2>
+
+  <p>
+    อายุผู้เข้าชม:
+    <input type="number" id="visitorAge" placeholder="กรอกอายุผู้เข้าชม">
+  </p>
+
+  <p>
+    จำนวนบัตรที่ต้องการจอง:
+    <input type="number" id="ticketQty" placeholder="กรอกจำนวนบัตร">
+  </p>
+
+  <button id="btnCalculate">คำนวณค่าบริการ</button>
+
+  <p id="summaryResult"></p>
+  <p id="alertMessage"></p>
+
+  <script>
+    
+    function calculatePrice(qty, pricePerTicket) {
+      return qty * pricePerTicket;
+    }
+
+    
+    var btnCalculate = document.getElementById("btnCalculate");
+    var visitorAge = document.getElementById("visitorAge");
+    var ticketQty = document.getElementById("ticketQty");
+    var summaryResult = document.getElementById("summaryResult");
+    var alertMessage = document.getElementById("alertMessage");
+
+    btnCalculate.addEventListener("click", function() {
+      
+      var age = Number(visitorAge.value);
+      var qty = Number(ticketQty.value);
+
+      
+      summaryResult.innerText = "";
+      alertMessage.innerText = "";
+
+      
+      if (qty <= 0) {
+        alert("กรุณาระบุจำนวนบัตรอย่างน้อย 1 ใบ");
+        return;
+      }
+
+     
+      var pricePerTicket;
+      if (age < 18) {
+        pricePerTicket = 50;
+      } else {
+        pricePerTicket = 100;
+      }
+
+      
+      var total = calculatePrice(qty, pricePerTicket);
+      summaryResult.innerText = "ยอดชำระทั้งหมด: " + total + " บาท";
+    });
+  </script>
+
+</body>
+</html>
